@@ -46,8 +46,6 @@ public class Basket
   private BasketItem? FindItem(int productId)
   {
     return Items.FirstOrDefault(item => item.ProductId == productId);
-
-
   }
 }
 
