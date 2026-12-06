@@ -45,8 +45,17 @@ public class BasketController(StoreContext context): BaseApiController
   [HttpDelete]
   public async Task<ActionResult> RemoveBasketItem(int productId, int quantity)
   {
-    
-    return Ok();
+    var basket = await RetrieveBasket();
+
+    if (basket == null) return BadRequest("Unable to retrieve basket.");
+
+    basket.RemoveItem(productId, quantity);
+
+    var result = await context.SaveChangesAsync() > 0;
+
+    if (result) return Ok();
+
+    return BadRequest("Problem updating basket.");
   }
   private Basket CreateBasket()
   {
